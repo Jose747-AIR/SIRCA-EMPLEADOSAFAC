@@ -548,6 +548,8 @@
 .sirca-actividad-opcion small{display:block;color:var(--text-muted);margin-top:3px}
 .sirca-actividad-code{font-weight:800;white-space:normal;overflow-wrap:anywhere;color:#14532d}
 #vistaReporte .rdynamic:is([data-section="seg"],[data-section="av"],[data-section="op"],[data-section="norm"],[data-section="aero"]) tbody td:first-child{text-align:center;vertical-align:middle;padding:2px}#vistaReporte .rdynamic:is([data-section="seg"],[data-section="av"],[data-section="op"],[data-section="norm"],[data-section="aero"]) tbody td:first-child textarea{text-align:center;padding:2px}#vistaReporte .rdynamic:is([data-section="seg"],[data-section="av"],[data-section="op"],[data-section="norm"],[data-section="aero"]) tbody td:first-child .rtools{font-size:10px;padding:2px;margin:0;width:100%;min-width:0}#vistaReporte .rdynamic:has(colgroup) th:first-child{width:auto}
+
+#vistaRolfi .card{border-radius:16px;padding:22px} #vistaRolfi .card-header{display:flex;flex-wrap:wrap;gap:18px;align-items:center} #vistaRolfi .control-buttons{display:flex;flex-wrap:wrap;gap:8px;align-items:center} #rolfiFecha{padding:9px;border:1px solid var(--border-color);border-radius:8px;background:var(--card-bg);color:var(--text-main)} #vistaRolfi .rf-scroll{border:1px solid var(--border-color);border-radius:12px;max-height:65vh;overflow:auto} #tablaRolfiExcel{border-collapse:separate;border-spacing:0;width:100%;min-width:900px} #tablaRolfiExcel thead{position:sticky;top:0;z-index:20} #tablaRolfiExcel .rolfi-semana-header{background:#691c32;padding:12px} #tablaRolfiExcel .rolfi-dia-header{padding:12px 8px;font-size:12px} #tablaRolfiExcel .excel-cell{font-size:12px;padding:13px 8px;overflow-wrap:anywhere;min-width:95px} #tablaRolfiExcel tbody tr:hover td{box-shadow:inset 0 0 0 1px #bc955c} #tablaRolfiExcel .tipo-activo{background:#edf7f1;color:#166534} #tablaRolfiExcel .rf-today{box-shadow:inset 0 -3px #bc955c} #vistaRolfi .rf-summary{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 14px} #vistaRolfi .rf-summary span{border:1px solid var(--border-color);border-radius:9px;padding:10px 14px;background:var(--card-bg);font-size:12px;color:var(--text-main)}
 </style>
 <style>#vistaReporte .rpaper{background:white;color:black;padding:12px;min-width:1100px;font:13px Arial,sans-serif}#vistaReporte .rscroll{overflow:auto}#vistaReporte table{border-collapse:collapse;width:100%;table-layout:fixed;margin:0;color:black;background:white}#vistaReporte td,#vistaReporte th{border:1px solid black;padding:3px;white-space:normal;overflow-wrap:anywhere}#vistaReporte th{background:var(--rc);color:var(--rt);text-align:center;font-weight:bold}#vistaReporte table:first-of-type th:first-child{width:32%}#vistaReporte .rpaper table:has([data-r^=adm]) th:first-child{width:68%}#vistaReporte .rpaper table:has([data-r^=adm]) tr:last-child{background:#e7e7e7}#vistaReporte textarea,#vistaReporte input{width:100%;min-width:0;background:transparent;color:black;border:0;border-radius:0;padding:3px;font:inherit;box-sizing:border-box;resize:vertical;margin:0}#vistaReporte textarea:focus,#vistaReporte input:focus{outline:2px solid #24578a;background:#fffbe0}#vistaReporte .rhead{display:flex;justify-content:space-between;align-items:center;height:90px}#vistaReporte .rhead img{max-height:90px;max-width:30%;object-fit:contain}#vistaReporte h2,#vistaReporte .rintro,#vistaReporte .rsign{text-align:center;color:black}#vistaReporte h3{color:black;margin:12px 0 3px;font-size:16px}#vistaReporte .rintro input{width:75px;display:inline}#vistaReporte .rintro textarea{width:280px;display:inline;vertical-align:middle}#vistaReporte .rnotes{background:#e7e7e7;padding:20px}#vistaReporte .rnotes div{display:flex;align-items:center;gap:8px}#vistaReporte .rnotes textarea{flex:1}#vistaReporte .rblack{background:black;color:white;text-align:center;font-weight:bold;padding:6px}#vistaReporte .rdate{margin-top:15px;text-align:right}#vistaReporte .rdate textarea{text-align:right}#vistaReporte .rsign{padding:24px;font-size:17px;font-weight:bold}#vistaReporte .rtools{margin:5px;padding:5px 10px}#vistaReporte .rbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}#vistaReporte .rbar select{max-width:250px} #vistaReporte .rpaper{position:relative}#vistaReporte .rhead{display:block;position:relative;height:88px}#vistaReporte .rhead .rlogo{width:28.6%;max-width:none;height:88px;max-height:none;object-fit:contain;object-position:left center}#vistaReporte .rhead .remblem{position:absolute;right:0;top:0;width:13%;height:182px;max-height:none;max-width:none;object-fit:fill;pointer-events:none}#vistaReporte .rpaper h2{font:700 23px Arial,sans-serif;margin:0;padding:3px 13%;border-top:1px solid #ddd;border-bottom:1px solid #ddd;line-height:1.15}#vistaReporte .rintro{font:700 17px Arial,sans-serif;padding:3px 13%;border-bottom:1px solid #ddd;line-height:1.25}#vistaReporte .rintro input{width:55px;text-align:center;padding:0}#vistaReporte .rintro textarea{width:225px;padding:0;text-align:center}#vistaReporte .rpaper h3:first-of-type{margin:0;padding:4px 30px;font-size:18px}#vistaReporte textarea{resize:none!important;overflow:hidden!important;min-height:1.5em;max-height:none!important;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.25}#vistaReporte td{vertical-align:middle;height:auto}#vistaReporte .rnotes div{align-items:flex-start}</style><style>#vistaReporte .rdynamic:is([data-section="seg"],[data-section="av"],[data-section="op"],[data-section="norm"],[data-section="aero"]) td:first-child{position:relative;vertical-align:middle;text-align:center}#vistaReporte .rdynamic:is([data-section="seg"],[data-section="av"],[data-section="op"],[data-section="norm"],[data-section="aero"]) td:first-child textarea{display:block;width:100%;text-align:center;resize:none}#vistaReporte .rdynamic:is([data-section="seg"],[data-section="av"],[data-section="op"],[data-section="norm"],[data-section="aero"]) td:first-child .rtools{position:absolute;bottom:0;right:0;width:auto;opacity:0;font-size:9px}#vistaReporte .rdynamic td:first-child:hover .rtools,#vistaReporte .rdynamic td:first-child:focus-within .rtools{opacity:1}</style><style>
 #vistaReporte .rbar{position:sticky;top:0;z-index:20;background:#f4f6f9;padding:12px;border:1px solid #dbe3ed;border-radius:10px;box-shadow:0 3px 12px #0001}
@@ -739,7 +741,7 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <h2>🗓️ ROLFI — Actualización Automática por Incidencias Aprobadas</h2>
+              <h2>ROLFI · Programación semanal</h2>
               <p style="margin:4px 0 0; font-size:12px; color:var(--text-muted);" id="labelSemanaActual">Navegando entre semanas (2021 - 2029)</p>
             </div>
             <div class="control-buttons">
@@ -747,7 +749,7 @@
               <button class="btn-primary" onclick="irSemanaActual()">Semana Actual</button>
               <label style="display:flex;align-items:center;gap:6px;font-size:12px">Ir a fecha <input type="date" id="rolfiFecha" min="2021-01-01" max="2029-12-31" onchange="irFechaRolfi(this.value)"></label>
               <button class="btn-secondary" onclick="cambiarSemanaRolfi(1)">Semana Siguiente →</button>
-              <button class="btn-danger" onclick="exportarSemanaPDF()">📥 Descargar PDF</button>
+              <button class="btn-danger" onclick="exportarSemanaPDF()">Descargar PDF</button>
             </div>
           </div>
 
@@ -763,7 +765,7 @@
             <span><span style="display:inline-block; width:12px; height:12px; background:#F1F5F9;"></span> Fin de Semana</span>
           </div>
 
-          <div class="table-container" style="overflow-x: auto;">
+          <div class="rf-summary" id="rfSummary"></div><div class="table-container rf-scroll" style="overflow-x: auto;">
             <table id="tablaRolfiExcel">
               <thead id="rolfiThead"></thead>
               <tbody id="rolfiBodyRows"></tbody>
@@ -1904,24 +1906,24 @@ function exportarSemanaPDF() {
   mostrarMensaje(`Generando reporte PDF oficial optimizado para la ${claveSemana}...`);
 
   const contenedorPDF = document.createElement("div");
-  contenedorPDF.style.padding = "20px";
+  contenedorPDF.style.padding = "8px";
   contenedorPDF.style.background = "#FFFFFF";
   contenedorPDF.style.color = "#0F172A";
   contenedorPDF.style.fontFamily = "Montserrat, sans-serif";
   contenedorPDF.style.fontSize = "11px";
 
-  let thDíasHTML = `<th style="border: 1px solid #CBD5E1; padding: 6px; background: #691C32; color: white; text-align: left; min-width: 160px; font-size: 10px;">Trabajador / Turno</th>`;
+  let thDíasHTML = `<th style="border: 1px solid #CBD5E1; padding: 6px; background: #691C32; color: white; text-align: left; width: 25%; font-size: 10px;">Trabajador / Turno</th>`;
   datosSemana.forEach(item => {
     const nombreDia = nombresDias[item.fechaObj.getDay()];
     const mesNombre = obtenerNombreMes(String(item.mesNum).padStart(2, '0'));
-    thDíasHTML += `<th style="border: 1px solid #CBD5E1; padding: 6px 4px; background: #FDF8ED; color: #691C32; text-align: center; font-size: 9px; min-width: 75px;">${nombreDia}<br>${item.diaNum} ${mesNombre}</th>`;
+    thDíasHTML += `<th style="border: 1px solid #CBD5E1; padding: 6px 4px; background: #FDF8ED; color: #691C32; text-align: center; font-size: 9px; width: auto;">${nombreDia}<br>${item.diaNum} ${mesNombre}</th>`;
   });
 
   let tbodyHTML = "";
   if (!usuarios.length) {
     tbodyHTML = `<tr><td colspan="${datosSemana.length + 1}" style="text-align:center; padding:15px;">No hay personal registrado.</td></tr>`;
   } else {
-    usuarios.forEach((user, index) => {
+    [...usuarios].sort((a,b)=>String(a.turno||'').localeCompare(String(b.turno||''),'es',{numeric:true})||String(a.nombre||'').localeCompare(String(b.nombre||''),'es')).forEach((user, index) => {
       tbodyHTML += `<tr>`;
       tbodyHTML += `<td style="border: 1px solid #CBD5E1; padding: 6px; font-weight: 700; font-size: 10px; background: #F8FAFC;">${escaparHTML(user.nombre)}<br><span style="color:#691C32; font-size:8px; font-weight:600;">${escaparHTML(user.turno)}</span></td>`;
       
@@ -1966,7 +1968,7 @@ function exportarSemanaPDF() {
           }
         }
 
-        tbodyHTML += `<td style="border: 1px solid #CBD5E1; padding: 6px 4px; text-align: center; font-weight: 700; font-size: 9px; background:${colorFondo}; color:${colorTexto};"><span class="sirca-actividad-code">${escaparHTML(texto)}</span></td>`;
+        tbodyHTML += `<td style="border: 1px solid #CBD5E1; padding: 8px 4px; text-align: center; font-weight: 700; font-size: 9px; background:${colorFondo}; color:${colorTexto};"><span class="sirca-actividad-code">${escaparHTML(texto)}</span></td>`;
       });
       tbodyHTML += `</tr>`;
     });
@@ -1985,11 +1987,13 @@ function exportarSemanaPDF() {
 
     <h3 style="text-align: center; color: #0F172A; font-size: 12px; margin-bottom: 12px; text-transform: uppercase; font-weight: 700;">Reporte Oficial de Asistencia e Incidencias Semanales</h3>
     
-    <table style="width: 100%; border-collapse: collapse; margin-bottom: 25px;">
+    <div style="background:#f6f2eb;border-left:4px solid #bc955c;padding:8px;margin-bottom:10px;font-size:10px;"><strong>Periodo:</strong> ${fechaLocalRolfi(datosSemana[0].fechaObj)} al ${fechaLocalRolfi(datosSemana[datosSemana.length-1].fechaObj)} &nbsp; | &nbsp; <strong>Personal:</strong> ${usuarios.length}</div>
+    <table style="width: 100%; border-collapse: collapse; table-layout:fixed; overflow-wrap:anywhere; margin-bottom: 12px;">
       <thead><tr>${thDíasHTML}</tr></thead>
       <tbody>${tbodyHTML}</tbody>
     </table>
 
+    <div style="font-size:9px;color:#334155;line-height:1.6;margin:8px 0 12px;"><strong>Simbología:</strong> PE: permiso económico · VAC: vacaciones · MED: médico · SA: salida anticipada · PT: permanencia tarde · INC: incidencia · DES: descanso · X: inhábil · —: sin código de actividad.</div>
     <!-- Tres espacios para firmas manuscritas; no se insertan firmas reales -->
     <div style="break-inside:avoid;page-break-inside:avoid;margin-top:22px;padding-top:8px;width:100%;">
       <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:18px;">
@@ -2015,13 +2019,14 @@ function exportarSemanaPDF() {
     </div>
 
     <div style="margin-top: 25px; display: flex; justify-content: space-between; font-size: 8px; color: #64748B; border-top: 1px solid #E2E8F0; padding-top: 8px;">
-      <span>Documento oficial validado por el Sistema Integral de Registro y Control de Asistencia (SIRCA)</span>
+      <span>Documento generado por el Sistema Integral de Registro y Control de Asistencia (SIRCA)</span>
       <span>Fecha de emisión: ${new Date().toLocaleDateString()}</span>
     </div>
   `;
 
   const opciones = {
-    margin:       10,
+    margin:       8,
+    pagebreak: {mode:["css","legacy"], avoid:["tr"]},
     filename:     `ROLFI_${claveSemana}_AFAC.pdf`,
     image:        { type: 'jpeg', quality: 0.98 },
     html2canvas:  { scale: 2, useCORS: true },
@@ -2154,6 +2159,8 @@ function renderizarCalendarioRolfi() {
     labelSemanaActual.textContent = `Visualizando actualmente: ${claveSemana} (Semana ${indiceSemanaActual + 1} de ${semanasGlobalKeys.length})`;
   }
 
+  const resumen=document.getElementById('rfSummary');
+  if(resumen) resumen.innerHTML=`<span><strong>Periodo:</strong> ${fechaLocalRolfi(diasArray[0].fechaObj)} — ${fechaLocalRolfi(diasArray[diasArray.length-1].fechaObj)}</span><span><strong>Personal:</strong> ${usuarios.length}</span><span><strong>Días:</strong> ${diasArray.length}</span>`;
   let trSemana = `<th style="position: sticky; left: 0; background: var(--afac-bg); z-index: 12; min-width: 200px; border-right: 2px solid var(--border-color);">Trabajador / Turno</th>`;
   let trDia = `<th style="position: sticky; left: 0; background: #FDF8ED; z-index: 12; min-width: 200px; border-right: 2px solid var(--border-color);">Día del Mes</th>`;
 
@@ -2163,7 +2170,7 @@ function renderizarCalendarioRolfi() {
   diasArray.forEach(item => {
     const nombreDiaSemana = nombresDias[item.fechaObj.getDay()];
     const mesNombre = obtenerNombreMes(String(item.mesNum).padStart(2, '0'));
-    trDia += `<th class="rolfi-dia-header">${nombreDiaSemana}, ${item.diaNum} ${mesNombre} ${item.anioNum}</th>`;
+    trDia += `<th class="rolfi-dia-header ${fechaLocalRolfi(item.fechaObj)===fechaLocalRolfi(new Date())?'rf-today':''}">${nombreDiaSemana}, ${item.diaNum} ${mesNombre} ${item.anioNum}</th>`;
   });
 
   thead.innerHTML = `<tr>${trSemana}</tr><tr>${trDia}</tr>`;
