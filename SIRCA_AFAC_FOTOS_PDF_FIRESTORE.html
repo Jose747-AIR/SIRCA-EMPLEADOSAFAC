@@ -1980,7 +1980,7 @@ function exportarSemanaPDF() {
 
         const asignacion = sircaAsignaciones.find(a => a.usuarioUid === (user.uid || user._docId) && a.fecha === fechaStr);
       const codigosValidos = (asignacion?.codigos || []).filter(c => sircaCatalogo.some(a => a.codigo === c && a.area === user.area));
-      let texto = codigosValidos.length ? codigosValidos.join(' / ') : '—';
+      let texto = codigosValidos.length ? codigosValidos.join(' / ') : 'ACTIVO';
         let colorFondo = "#FFFFFF";
         let colorTexto = "#0F172A";
 
@@ -2033,7 +2033,7 @@ function exportarSemanaPDF() {
       <tbody>${tbodyHTML}</tbody>
     </table>
 
-    <div style="font-size:9px;color:#334155;line-height:1.6;margin:8px 0 12px;"><strong>Simbología:</strong> PE: permiso económico · VAC: vacaciones · MED: médico · SA: salida anticipada · PT: permanencia tarde · INC: incidencia · DES: descanso · X: inhábil · —: sin código de actividad.</div>
+    <div style="font-size:9px;color:#334155;line-height:1.6;margin:8px 0 12px;"><strong>Simbología:</strong> PE: permiso económico · VAC: vacaciones · MED: médico · SA: salida anticipada · PT: permanencia tarde · INC: incidencia · DES: descanso · X: inhábil · ACTIVO: jornada programada sin código de actividad.</div>
     <!-- Tres espacios para firmas manuscritas; no se insertan firmas reales -->
     <div style="break-inside:avoid;page-break-inside:avoid;margin-top:22px;padding-top:8px;width:100%;">
       <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:18px;">
