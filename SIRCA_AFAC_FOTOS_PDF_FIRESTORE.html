@@ -2060,18 +2060,34 @@ function exportarSemanaPDF() {
     </div>
   `;
 
-  const opciones = {
-    margin:       8,
-    pagebreak: {mode:["css","legacy"], avoid:["tr"]},
-    filename:     `ROLFI_${claveSemana}_AFAC.pdf`,
-    image:        { type: 'jpeg', quality: 0.98 },
-    html2canvas:  { scale: 2, useCORS: true },
-    jsPDF:        { unit: 'mm', format: 'a4', orientation: 'landscape' }
-  };
-
-  html2pdf().from(contenedorPDF).set(opciones).save().then(() => {
-    mostrarMensaje(`PDF oficial de la ${claveSemana} exportado con éxito.`);
-  });
+  // Capturar el reporte completo y colocarlo en una única página A4.
+  contenedorPDF.style.width = '1060px';
+  contenedorPDF.style.boxSizing = 'border-box';
+  contenedorPDF.style.position = 'relative';
+  contenedorPDF.style.left = '0';
+  contenedorPDF.style.top = '0';
+  contenedorPDF.querySelectorAll('td,th').forEach(c => { c.style.padding = '3px 4px'; c.style.lineHeight = '1.15'; });
+  document.body.appendChild(contenedorPDF);
+  (async () => {
+    try {
+      if (document.fonts?.ready) await document.fonts.ready;
+      await Promise.all(Array.from(contenedorPDF.querySelectorAll('img'), img => img.decode ? img.decode().catch(()=>{}) : Promise.resolve()));
+      const worker = html2pdf().set({margin:0, html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',windowWidth:1200},jsPDF:{unit:'mm',format:'a4',orientation:'landscape'}});
+      const canvas = await worker.from(contenedorPDF).toCanvas().get('canvas');
+      const pdf = await worker.toPdf().get('pdf');
+      // Eliminar cualquier paginación automática: se inserta una sola imagen proporcional.
+      while (pdf.internal.getNumberOfPages()>1) pdf.deletePage(pdf.internal.getNumberOfPages());
+      pdf.deletePage(1);
+      pdf.addPage('a4','landscape');
+      const w = pdf.internal.pageSize.getWidth(), h = pdf.internal.pageSize.getHeight();
+      const factor = Math.min((w-12)/canvas.width,(h-12)/canvas.height);
+      const iw=canvas.width*factor, ih=canvas.height*factor;
+      pdf.addImage(canvas.toDataURL('image/png'),'PNG',(w-iw)/2,6,iw,ih);
+      pdf.save(`ROLFI_${claveSemana}_AFAC.pdf`);
+      mostrarMensaje(`PDF de la ${claveSemana} exportado en una sola página.`);
+    } catch(e) { console.error(e); mostrarMensaje('No se pudo generar el PDF del ROLFI.', 'error'); }
+    finally { contenedorPDF.remove(); }
+  })();
 }
 
 function actualizarBandejaAdmin() {
