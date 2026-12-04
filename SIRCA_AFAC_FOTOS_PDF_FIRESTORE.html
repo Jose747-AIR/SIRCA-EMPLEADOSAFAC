@@ -1937,8 +1937,10 @@ function irSemanaActual() {
 }
 
 function exportarSemanaPDF() {
+  try {
   const claveSemana = semanasGlobalKeys[indiceSemanaActual];
   const datosSemana = semanasGlobalMap[claveSemana];
+  if (!datosSemana?.length) throw new Error("Selecciona una semana válida.");
   const nombresDias = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
 
   mostrarMensaje(`Generando reporte PDF oficial optimizado para la ${claveSemana}...`);
@@ -1992,12 +1994,12 @@ function exportarSemanaPDF() {
         } else if (esFestivo) {
           texto = "FESTIVO";
           colorFondo = "#FEE2E2"; colorTexto = "#991B1B";
-        } else if (user.turno.includes("08:00 AM - 05:00 PM") || user.turno.includes("08:00 AM - 03:00 PM")) {
+        } else if (String(user.turno || "").includes("08:00 AM - 05:00 PM") || String(user.turno || "").includes("08:00 AM - 03:00 PM")) {
           if (esFinDeSemana) {
             texto = "X";
             colorFondo = "#F1F5F9"; colorTexto = "#94A3B8";
           }
-        } else if (user.turno.includes("2x2")) {
+        } else if (String(user.turno || "").includes("2x2")) {
           const trabaja = esDiaLaboral2x2(item.fechaObj, user.inicioCiclo2x2);
           if (trabaja === null) { texto = "SIN FECHA"; colorFondo = "#FEF3C7"; colorTexto = "#92400E"; }
           else if (trabaja === false) {
@@ -2062,29 +2064,52 @@ function exportarSemanaPDF() {
     </div>
   `;
 
-  // Renderizar directamente, sin el contenedor de paginación de html2pdf.
-  Object.assign(contenedorPDF.style,{width:'1400px',maxWidth:'none',boxSizing:'border-box',position:'absolute',left:'0',top:'0',margin:'0',transform:'none',overflow:'visible',zIndex:'-1'});
-  contenedorPDF.querySelectorAll('td,th').forEach(c => { c.style.padding = '3px 4px'; c.style.lineHeight = '1.15'; c.style.whiteSpace='normal'; c.style.overflowWrap='anywhere'; c.style.position='static'; });
-  const tabla = contenedorPDF.querySelector('table');
-  tabla.style.minWidth='0'; tabla.style.maxWidth='none';
-  contenedorPDF.id="rolfiExportCapture";
-  document.body.appendChild(contenedorPDF);
-  (async () => {
+  // Captura aislada mediante el motor PDF que ya utiliza SIRCA.
+  Object.assign(contenedorPDF.style,{width:'1400px',maxWidth:'none',boxSizing:'border-box',margin:'0',transform:'none',overflow:'visible',fontFamily:'Arial, sans-serif'});
+  contenedorPDF.querySelectorAll('td,th').forEach(c=>Object.assign(c.style,{padding:'3px 4px',lineHeight:'1.15',whiteSpace:'normal',overflowWrap:'anywhere',position:'static'}));
+  const tabla=contenedorPDF.querySelector('table');
+  Object.assign(tabla.style,{minWidth:'0',maxWidth:'none',width:'100%',tableLayout:'fixed'});
+  const cols=document.createElement('colgroup');
+  for(let i=0;i<=datosSemana.length;i++){const col=document.createElement('col');col.style.width=(i===0?30:70/datosSemana.length)+'%';cols.appendChild(col);}
+  tabla.prepend(cols);
+  // El bundle incluye html2canvas y jsPDF: no depende de dos CDN adicionales.
+  (async()=>{
     try {
-      if (document.fonts?.ready) await document.fonts.ready;
-      await Promise.all(Array.from(contenedorPDF.querySelectorAll('img'), img => img.decode ? img.decode().catch(()=>{}) : Promise.resolve()));
-      const cw=contenedorPDF.scrollWidth, ch=contenedorPDF.scrollHeight;
-      const canvas=await window.html2canvas(contenedorPDF,{scale:2,useCORS:true,backgroundColor:'#ffffff',width:cw,height:ch,windowWidth:Math.max(cw,1400),windowHeight:Math.max(ch,900),scrollX:0,scrollY:0,onclone:doc=>{const el=doc.getElementById('rolfiExportCapture'); if(el){el.style.zIndex='2147483647';el.style.left='0';el.style.top='0';}}});
-      const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'landscape'});
-      const w = pdf.internal.pageSize.getWidth(), h = pdf.internal.pageSize.getHeight();
-      const factor = Math.min((w-12)/canvas.width,(h-12)/canvas.height);
-      const iw=canvas.width*factor, ih=canvas.height*factor;
+      if(typeof html2pdf!=='function') throw new Error('Biblioteca PDF no disponible');
+      const worker=html2pdf().set({margin:0,filename:`ROLFI_${claveSemana}_AFAC.pdf`,html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',windowWidth:1500,scrollX:0,scrollY:0},jsPDF:{unit:'mm',format:'a4',orientation:'landscape'}}).from(contenedorPDF).toContainer();
+      await worker.then(function(){this.prop.container.style.width='1400px';this.prop.container.style.left='0';this.prop.container.style.right='auto';this.prop.container.style.margin='0';});
+      await worker.toCanvas();
+      const canvas=await worker.get('canvas');
+      await worker.toPdf();
+      const pdf=await worker.get('pdf');
+      pdf.addPage();
+      while(pdf.getNumberOfPages()>1) pdf.deletePage(1);
+      pdf.setPage(1);
+      const w=pdf.internal.pageSize.getWidth(),h=pdf.internal.pageSize.getHeight();
+      const factor=Math.min((w-12)/canvas.width,(h-12)/canvas.height);
+      const iw=canvas.width*factor,ih=canvas.height*factor;
       pdf.addImage(canvas.toDataURL('image/png'),'PNG',(w-iw)/2,(h-ih)/2,iw,ih);
       pdf.save(`ROLFI_${claveSemana}_AFAC.pdf`);
-      mostrarMensaje(`PDF de la ${claveSemana} exportado en una sola página.`);
-    } catch(e) { console.error(e); mostrarMensaje('No se pudo generar el PDF del ROLFI.', 'error'); }
-    finally { contenedorPDF.remove(); }
+      mostrarMensaje('PDF exportado en una sola página.');
+    } catch(e){
+      console.error(e);
+      // Alternativa nativa sin bibliotecas externas.
+      const frame=document.createElement('iframe');
+      Object.assign(frame.style,{position:'fixed',left:'-10000px',top:'0',width:'1400px',height:'1000px',border:'0'});
+      document.body.appendChild(frame);
+      const d=frame.contentDocument;
+      d.open();d.write('<!doctype html><html><head><meta charset="utf-8"><title>ROLFI</title><style>@page{size:A4 landscape;margin:6mm}html,body{margin:0;padding:0}*{box-sizing:border-box;print-color-adjust:exact;-webkit-print-color-adjust:exact}</style></head><body></body></html>');d.close();
+      const page=d.createElement('div');page.appendChild(d.importNode(contenedorPDF,true));d.body.appendChild(page);
+      await Promise.all(Array.from(d.images,img=>img.decode?img.decode().catch(()=>{}):Promise.resolve()));
+      const content=page.firstElementChild;
+      const scale=Math.min(1070/content.scrollWidth,740/content.scrollHeight);
+      content.style.transformOrigin='top left';content.style.transform=`scale(${scale})`;page.style.width='1070px';page.style.height=(content.scrollHeight*scale)+'px';page.style.overflow='hidden';
+      frame.contentWindow.addEventListener('afterprint',()=>frame.remove(),{once:true});
+      mostrarMensaje('Selecciona Guardar como PDF en la ventana de impresión.');
+      frame.contentWindow.focus();frame.contentWindow.print();
+    }
   })();
+  } catch(e){console.error(e);mostrarMensaje('Error al preparar ROLFI: '+e.message,'error');}
 }
 
 function actualizarBandejaAdmin() {
