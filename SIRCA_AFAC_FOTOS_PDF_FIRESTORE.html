@@ -699,7 +699,7 @@
                 <div class="info-box"><small>Nombre</small><strong id="infoNombre">-</strong></div>
                 <div class="info-box"><small>Puesto</small><strong id="infoEscuela">-</strong></div>
                 <div class="info-box"><small>Área</small><strong id="infoArea">-</strong></div>
-                <div class="info-box"><small>Horario asignado</small><strong id="infoTurno">-</strong><button type="button" class="btn-secondary" id="btnEditarHorarioSeleccionado" onclick="abrirModalHorarioAdmin(usuarioSeleccionadoDocID)" style="margin-top:8px;padding:6px 10px;font-size:12px;">✏️ Modificar horario y fechas</button></div>
+                <div class="info-box"><small>Horario asignado</small><strong id="infoTurno">-</strong><button type="button" class="btn-secondary" id="btnEditarHorarioSeleccionado" onclick="abrirModalHorarioAdmin()" style="margin-top:8px;padding:6px 10px;font-size:12px;">✏️ Modificar horario y fechas</button></div>
                 <div class="info-box"><small>Fecha de ingreso</small><strong id="infoFechaIngreso">-</strong></div>
                 <div class="info-box"><small>Fecha de baja</small><strong id="infoFechaBaja">-</strong></div>
                 <div class="info-box"><small>No. Empleado</small><strong id="infoTIA">-</strong></div>
@@ -2192,10 +2192,23 @@ function alternarCamposHorarioAdmin() {
 }
 let uidHorarioAdmin = null;
 function abrirModalHorarioAdmin(uid) {
-  if (sesionActual?.rol !== 'admin') return;
-  const u = usuarios.find(x => x.uid === uid || x._docId === uid);
-  if (!u) return;
-  uidHorarioAdmin = uid;
+  // El botón está dentro del expediente del trabajador seleccionado.
+  // Se valida la sesión y se resuelve siempre el ID real del documento Firestore.
+  if (!auth.currentUser || auth.currentUser.uid !== ADMIN_UID || sesionActual?.rol !== 'admin') {
+    mostrarMensaje('Solo el administrador autorizado puede modificar horarios.', 'error');
+    return;
+  }
+  const clave = uid || usuarioSeleccionadoDocID || usuarioSeleccionadoID;
+  const u = usuarios.find(x => x._docId === clave || x.uid === clave || x.id === clave);
+  if (!u) {
+    mostrarMensaje('No se encontró el trabajador seleccionado. Vuelve a seleccionarlo en la lista.', 'error');
+    return;
+  }
+  uidHorarioAdmin = u._docId || u.uid;
+  if (!uidHorarioAdmin) {
+    mostrarMensaje('El trabajador no tiene un identificador de documento válido en Firestore.', 'error');
+    return;
+  }
   const sel = document.getElementById('editarTurnoAdmin');
   const known = [...sel.options].some(o => o.value === u.turno);
   sel.value = known ? u.turno : (String(u.turno || '').startsWith('Corrido') ? 'Corrido' : u.turno);
@@ -2210,6 +2223,7 @@ function abrirModalHorarioAdmin(uid) {
   document.getElementById('modalHorarioAdmin').style.display = 'flex';
   document.getElementById('modalHorarioAdmin').classList.add('active');
 }
+window.abrirModalHorarioAdmin = abrirModalHorarioAdmin;
 function cerrarModalHorarioAdmin() {
   const m = document.getElementById('modalHorarioAdmin');
   m.classList.remove('active'); m.style.display = 'none'; uidHorarioAdmin = null;
