@@ -985,10 +985,15 @@
       <div class="form-group">
         <label>Turno / Horario Institucional del trabajador *</label>
         <select id="nuevoTurno" name="turnoTrabajador" required onchange="alternarInicio2x2()" style="font-weight:700; color:var(--afac-guinda);">
-          <option value="05:00 AM - 01:00 PM (2x2)">05:00 A 13:00 · 2 días de trabajo / 2 de descanso (2×2)</option>
-          <option value="05:00 AM - 01:00 PM (L-V)">05:00 A 13:00 · Lunes a viernes</option>
+          <option value="08:00 AM - 05:00 PM">L-V / 08:00 A 17:00</option>
+          <option value="08:00 AM - 03:00 PM">L-V / 08:00 A 15:00</option>
+          <option value="05:00 AM - 01:00 PM (L-V)">L-V / 05:00 A 13:00</option>
+          <option value="Corrido">Horario corrido (definido por administrador)</option>
+          <option value="05:00 AM - 01:00 PM (2x2)">05:00 A 13:00 (Diurno 2×2)</option>
+          <option value="08:00 AM - 08:00 PM (2x2)">08:00 A 20:00 (Diurno 2×2)</option>
+          <option value="08:00 PM - 08:00 AM (2x2)">20:00 A 08:00 (Nocturno 2×2)</option>
         </select>
-        <small style="display:block;margin-top:6px;color:var(--text-muted);">Selecciona el esquema correspondiente. Para el turno 2×2 indica el primer día que le toca trabajar.</small>
+        <small style="display:block;margin-top:6px;color:var(--text-muted);">Selecciona el esquema correspondiente. Para cualquier turno 2×2 indica el primer día que le toca trabajar.</small>
       </div>
       <div class="form-group"><label>No. Empleado *</label><input type="text" id="nuevoNoEmpleado" placeholder="EMP-4001"></div>
     </div>
