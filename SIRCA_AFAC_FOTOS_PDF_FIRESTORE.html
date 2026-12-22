@@ -2191,25 +2191,30 @@ function alternarCamposHorarioAdmin() {
   if (x) x.style.display = turno.includes('2x2') ? 'block' : 'none';
 }
 let uidHorarioAdmin = null;
-function abrirModalHorarioAdmin(uid) {
-  // El botón está dentro del expediente del trabajador seleccionado.
-  // Se valida la sesión y se resuelve siempre el ID real del documento Firestore.
-  if (!auth.currentUser || auth.currentUser.uid !== ADMIN_UID || sesionActual?.rol !== 'admin') {
-    mostrarMensaje('Solo el administrador autorizado puede modificar horarios.', 'error');
+function abrirModalHorarioAdmin() {
+  // Resolver el trabajador desde la selección actual; no depender de un argumento
+  // inline que puede quedar vacío o desactualizado al cambiar de expediente.
+  if (sesionActual?.rol !== 'admin' || !auth.currentUser || auth.currentUser.uid !== ADMIN_UID) {
+    mostrarMensaje('No se pudo abrir la edición: inicia sesión con la cuenta administradora de SIRCA.', 'error');
     return;
   }
-  const clave = uid || usuarioSeleccionadoDocID || usuarioSeleccionadoID;
-  const u = usuarios.find(x => x._docId === clave || x.uid === clave || x.id === clave);
+  const u = usuarios.find(x => x.id === usuarioSeleccionadoID);
   if (!u) {
-    mostrarMensaje('No se encontró el trabajador seleccionado. Vuelve a seleccionarlo en la lista.', 'error');
+    mostrarMensaje('Primero selecciona un trabajador de la plantilla.', 'error');
     return;
   }
-  uidHorarioAdmin = u._docId || u.uid;
-  if (!uidHorarioAdmin) {
-    mostrarMensaje('El trabajador no tiene un identificador de documento válido en Firestore.', 'error');
+  const docId = u._docId || u.uid;
+  if (!docId) {
+    mostrarMensaje('No se encontró el identificador del documento del trabajador en Firestore. Actualiza la lista de personal.', 'error');
+    console.error('SIRCA: trabajador seleccionado sin _docId/uid:', u);
     return;
   }
+  uidHorarioAdmin = docId;
   const sel = document.getElementById('editarTurnoAdmin');
+  if (!sel) {
+    mostrarMensaje('No se encontró el formulario de edición de horario en esta versión del HTML.', 'error');
+    return;
+  }
   const known = [...sel.options].some(o => o.value === u.turno);
   sel.value = known ? u.turno : (String(u.turno || '').startsWith('Corrido') ? 'Corrido' : u.turno);
   const match = String(u.turno || '').match(/(\\d{2}:\\d{2})\\s*(?:A|-)\\s*(\\d{2}:\\d{2})/i);
