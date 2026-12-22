@@ -699,7 +699,9 @@
                 <div class="info-box"><small>Nombre</small><strong id="infoNombre">-</strong></div>
                 <div class="info-box"><small>Puesto</small><strong id="infoEscuela">-</strong></div>
                 <div class="info-box"><small>Área</small><strong id="infoArea">-</strong></div>
-                <div class="info-box"><small>Turno</small><strong id="infoTurno">-</strong></div>
+                <div class="info-box"><small>Horario asignado</small><strong id="infoTurno">-</strong><button type="button" class="btn-secondary" id="btnEditarHorarioSeleccionado" onclick="abrirModalHorarioAdmin(usuarioSeleccionadoDocID)" style="margin-top:8px;padding:6px 10px;font-size:12px;">✏️ Modificar horario y fechas</button></div>
+                <div class="info-box"><small>Fecha de ingreso</small><strong id="infoFechaIngreso">-</strong></div>
+                <div class="info-box"><small>Fecha de baja</small><strong id="infoFechaBaja">-</strong></div>
                 <div class="info-box"><small>No. Empleado</small><strong id="infoTIA">-</strong></div>
                 <div class="info-box"><small>Correo</small><strong id="infoCorreo">-</strong></div>
                 <div class="info-box"><small>ID QR</small><strong id="infoID">-</strong></div>
@@ -1088,6 +1090,7 @@ let solicitudes = [];
 let registroBitacora = []; // Almacena los registros de entrada y salida por QR
 let totalBajasContador = 0;
 let usuarioSeleccionadoID = null;
+let usuarioSeleccionadoDocID = null;
 let sesionActual = null; 
 
 let semanasGlobalKeys = [];
@@ -1565,7 +1568,6 @@ function mostrarUsuarios() {
       <div style="margin-top:14px; display:flex; justify-content:space-between; align-items:center;">
         ${trabajadorEstaDentro(usuario) ? `<span class="status status-dentro">● Dentro / Activo</span>` : `<span class="status status-fuera">● Fuera / Inactivo</span>`}
         <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
-          <button class="btn-secondary" onclick="event.stopPropagation(); abrirModalHorarioAdmin('${escaparHTML(usuario.uid || usuario._docId)}')" style="padding:4px 8px;font-size:11px;">Editar horario y fechas</button>
           <button class="btn-danger" onclick="event.stopPropagation(); darDeBajaTrabajador('${escaparHTML(usuario.id)}')" style="padding:4px 8px; font-size:11px;">Dar de baja</button>
         </div>
       </div>
@@ -1603,7 +1605,10 @@ function seleccionarUsuario(id) {
   document.getElementById("infoNombre").textContent = u.nombre;
   document.getElementById("infoEscuela").textContent = u.escuela;
   document.getElementById("infoArea").textContent = u.area;
-  document.getElementById("infoTurno").textContent = u.turno;
+  document.getElementById("infoTurno").textContent = u.turno || '-';
+  usuarioSeleccionadoDocID = u._docId || u.uid || u.id;
+  document.getElementById("infoFechaIngreso").textContent = u.fechaIngreso || 'Sin fecha';
+  document.getElementById("infoFechaBaja").textContent = u.fechaBaja || 'No registrada';
   document.getElementById("infoTIA").textContent = u.TIA;
   document.getElementById("infoCorreo").textContent = u.correo;
   document.getElementById("infoID").textContent = u.id;
@@ -2245,8 +2250,10 @@ async function guardarHorarioAdmin() {
       if (turno.includes('2x2')) u.inicioCiclo2x2 = datos.inicioCiclo2x2;
       else delete u.inicioCiclo2x2;
     }
-    cerrarModalHorarioAdmin(); mostrarMensaje('Horario actualizado correctamente. ROLFI se actualizará automáticamente.');
-    mostrarUsuarios(); renderizarCalendarioRolfi();
+    cerrarModalHorarioAdmin();
+    if (usuarioSeleccionadoID) seleccionarUsuario(usuarioSeleccionadoID);
+    mostrarMensaje('Horario y fechas actualizados correctamente. ROLFI se actualizará automáticamente.');
+    mostrarUsuarios(); renderizarCalendarioRolfi(); renderizarTablaBitacora();
   } catch(e) { errorFirebase(e); }
 }
 
